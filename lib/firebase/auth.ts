@@ -6,30 +6,30 @@ import {
   signOut as firebaseSignOut,
   type User,
 } from "firebase/auth";
-import { auth } from "./client";
+import { getClientAuth } from "./client";
 
 const googleProvider = new GoogleAuthProvider();
 
 export async function signUpWithEmail(email: string, password: string) {
-  const credential = await createUserWithEmailAndPassword(auth, email, password);
+  const credential = await createUserWithEmailAndPassword(getClientAuth(), email, password);
   await setSessionCookie(credential.user);
   return credential.user;
 }
 
 export async function signInWithEmail(email: string, password: string) {
-  const credential = await signInWithEmailAndPassword(auth, email, password);
+  const credential = await signInWithEmailAndPassword(getClientAuth(), email, password);
   await setSessionCookie(credential.user);
   return credential.user;
 }
 
 export async function signInWithGoogle() {
-  const credential = await signInWithPopup(auth, googleProvider);
+  const credential = await signInWithPopup(getClientAuth(), googleProvider);
   await setSessionCookie(credential.user);
   return credential.user;
 }
 
 export async function signOut() {
-  await firebaseSignOut(auth);
+  await firebaseSignOut(getClientAuth());
   await fetch("/api/auth/session", { method: "DELETE" });
 }
 

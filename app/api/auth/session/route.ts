@@ -1,16 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
-import { adminAuth } from "@/lib/firebase/admin";
+import { getAdminAuth } from "@/lib/firebase/admin";
 import { cookies } from "next/headers";
 
 export async function POST(request: NextRequest) {
   const { idToken } = await request.json();
   try {
-    const decodedToken = await adminAuth.verifyIdToken(idToken);
+    const decodedToken = await getAdminAuth().verifyIdToken(idToken);
     if (!decodedToken) {
       return NextResponse.json({ error: "Invalid token" }, { status: 401 });
     }
     const expiresIn = 60 * 60 * 24 * 5 * 1000;
-    const sessionCookie = await adminAuth.createSessionCookie(idToken, {
+    const sessionCookie = await getAdminAuth().createSessionCookie(idToken, {
       expiresIn,
     });
     const cookieStore = await cookies();

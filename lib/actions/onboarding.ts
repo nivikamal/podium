@@ -1,7 +1,7 @@
 "use server";
 
 import { cookies } from "next/headers";
-import { adminAuth, adminDb } from "@/lib/firebase/admin";
+import { getAdminAuth, getAdminDb } from "@/lib/firebase/admin";
 
 interface OnboardingData {
   firstName: string;
@@ -22,10 +22,10 @@ export async function completeOnboarding(data: OnboardingData) {
   }
 
   try {
-    const decodedClaims = await adminAuth.verifySessionCookie(session, true);
+    const decodedClaims = await getAdminAuth().verifySessionCookie(session, true);
     const uid = decodedClaims.uid;
 
-    await adminDb.collection("users").doc(uid).set({
+    await getAdminDb().collection("users").doc(uid).set({
       firstName: data.firstName,
       lastName: data.lastName,
       school: data.school,
